@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PartyPlanner - Create an event</title>
+  </head>
+  <body>
+    <p>Logged in as <b>{{ user.name }}</b> | <a href="/welcome">My events</a> | <a href="/create_event">Create an event</a> | <a href="/logout">Logout</a></p>
+    <h1>Create an event</h1>
+    <form action="/create_event" method="post">
+      {% csrf_token %}
+      {% if errors %}<ul style="color:red">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      <p>Name: <input type="text" name="name" value="{{ name }}"></p>
+      <p>Location: <input type="text" name="location" value="{{ location }}"></p>
+      <p>Date: <input type="date" name="date" value="{{ date }}"></p>
+      <p>Or propose several dates for a poll (YYYY-MM-DD, separated by commas; the date above is then ignored):<br>
+         <input type="text" name="proposed_dates" size="50" value="{{ proposed_dates }}"></p>
+      <p>Maximum number of guests (not counting you): <input type="number" name="max_guests" min="0" value="{{ max_guests }}"></p>
+      <p>Plus-ones each guest may bring (0 = none): <input type="number" name="max_companions" min="0" value="{{ max_companions|default:0 }}"></p>
+      <p>Description:<br><textarea name="description" rows="3" cols="40">{{ description }}</textarea></p>
+      <p>Category:
+        <select name="category">
+          <option value="">No category</option>
+          {% for key, label in categories %}<option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></p>
+      <p>Repeat:
+        <select name="recurrence">
+          {% for key, label in recurrences %}<option value="{{ key }}"{% if key == recurrence %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></p>
+      <p>Usernames to invite (separated by commas):<br>
+         <textarea name="invitees" rows="3" cols="40">{{ invitees }}</textarea></p>
+      <p><input type="submit" value="Create!"></p>
+    </form>
+  </body>
+</html>

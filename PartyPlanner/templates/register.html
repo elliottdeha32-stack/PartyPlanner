@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PartyPlanner - Register</title>
+  </head>
+  <body>
+    <h1>Register</h1>
+    {% if error_message %}
+    <p>{{ error_message }}</p>
+    {% endif %}
+    <form action="/register" method="post">
+      {% csrf_token %}
+      <p>Username: <input type="text" name="username" value="{{ username }}"></p>
+      <p>Password: <input type="password" name="password"></p>
+      <p>Re-type your password: <input type="password" name="password_check" /></p>
+      <p><input type="submit" value="Register!"></p>
+    </form>
+    <p>Already registered? <a href="/login">Login</a></p>
+  </body>
+</html>
+
