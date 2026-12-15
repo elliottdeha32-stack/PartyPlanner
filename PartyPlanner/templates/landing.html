@@ -24,7 +24,7 @@
       background-size: 400% 400%; animation: drift 12s ease infinite;
     }
     @keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .blob { position: fixed; z-index: -2; border-radius: 50%; filter: blur(90px); opacity: .55; animation: float 10s ease-in-out infinite; }
+    .blob { position: fixed; z-index: -2; border-radius: 50%; filter: blur(70px); opacity: .5; animation: float 20s ease-in-out infinite; }
     .b1 { width: 480px; height: 480px; background: #ff2fd0; top: -120px; left: -100px; }
     .b2 { width: 420px; height: 420px; background: #2f7bff; top: 30%; right: -120px; animation-delay: -3s; }
     .b3 { width: 380px; height: 380px; background: #00ffc3; bottom: -140px; left: 30%; animation-delay: -6s; }
@@ -32,11 +32,10 @@
       0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(90px,-60px) scale(1.25); } 66% { transform: translate(-70px,70px) scale(.85); }
     }
     .grid-overlay {
-      position: fixed; inset: -50%; z-index: -1; pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-      background-size: 48px 48px; animation: gridmove 6s linear infinite;
+      background-size: 48px 48px;
     }
-    @keyframes gridmove { to { transform: translate(48px,48px); } }
     .floaty { position: fixed; z-index: -1; font-size: 34px; opacity: .45; pointer-events: none; animation: rise linear infinite; }
     @keyframes rise { from { transform: translateY(110vh) rotate(0); } to { transform: translateY(-20vh) rotate(720deg); } }
 
@@ -56,8 +55,8 @@
 
     /* ===== Helpers ===== */
     .glass {
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 24px;
+      background: rgba(20,10,50,.55); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 24px;
       box-shadow: 0 8px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
     }
     .grad {
@@ -443,7 +442,7 @@
 
     // ---------- Floating background emojis ----------
     var floaters = ['🎉', '🦖', '🍕', '🚗', '🪩', '🥳', '🦕', '🍾', '🚀', '🎈', '🌮', '🧠'];
-    for (var f = 0; f < 22; f++) {
+    for (var f = 0; f < 6; f++) {
       var fl = document.createElement('div');
       fl.className = 'floaty'; fl.textContent = pick(floaters);
       fl.style.left = rand(0, 100) + 'vw';
@@ -460,13 +459,17 @@
     var trailEmojis = ['✨', '⭐', '💫', '🎉', '🦖', '🍕', '🚗', '💖', '🔥', '🪩', '🎈', '🦕'];
     var colors = ['#ff2fd0', '#5dffb1', '#3ad7ff', '#ffd84d', '#8f6bff', '#ffffff'];
     function spawn(x, y, opts) {
-      if (particles.length > 900) particles.shift();
+      if (particles.length > 150) particles.shift();
       particles.push({
         x: x, y: y, vx: opts.vx, vy: opts.vy, life: 1, decay: opts.decay || rand(.012, .025),
         emoji: opts.emoji, color: pick(colors), size: opts.size || rand(14, 28), rot: rand(0, 6), vr: rand(-.2, .2), g: opts.g || .15
       });
     }
+    var drewLast = false;
     function loop() {
+      requestAnimationFrame(loop);
+      if (particles.length === 0) { if (drewLast) { ctx.clearRect(0, 0, innerWidth, innerHeight); drewLast = false; } return; }
+      drewLast = true;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       for (var i = particles.length - 1; i >= 0; i--) {
         var p = particles[i];
@@ -474,25 +477,26 @@
         if (p.life <= 0) { particles.splice(i, 1); continue; }
         ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         if (p.emoji) { ctx.font = p.size + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.emoji, 0, 0); }
-        else { ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 12; ctx.fillRect(-p.size / 6, -p.size / 6, p.size / 3, p.size / 3); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size / 6, -p.size / 6, p.size / 3, p.size / 3); }
         ctx.restore();
       }
-      requestAnimationFrame(loop);
     }
     if (!reduce) requestAnimationFrame(loop);
 
     // ---------- Cursor: glowing ring + emoji snake + a million particles ----------
     var mouse = { x: innerWidth / 2, y: innerHeight / 2 }, ring = document.getElementById('ring');
-    var snakeEmojis = ['🦖', '🚗', '🎉', '🍕', '🚀', '🪩', '🥳', '🦕', '🏎️', '🎈', '✨', '🌮'];
+    var snakeEmojis = ['🦖', '🚗', '🎉', '🍕', '🚀'];
     var snake = snakeEmojis.map(function (e) {
       var d = document.createElement('div'); d.className = 'snake'; d.textContent = e; document.body.appendChild(d);
       return { el: d, x: mouse.x, y: mouse.y };
     });
     var ringPos = { x: mouse.x, y: mouse.y };
+    var lastTrail = 0, trailCount = 0;
     addEventListener('mousemove', function (e) {
       mouse.x = e.clientX; mouse.y = e.clientY;
       if (reduce) return;
-      for (var i = 0; i < 4; i++) spawn(e.clientX, e.clientY, { vx: rand(-2, 2), vy: rand(-3, 1), emoji: i === 0 ? pick(trailEmojis) : null, g: .08 });
+      var now = Date.now(); if (now - lastTrail < 40) return; lastTrail = now;
+      spawn(e.clientX, e.clientY, { vx: rand(-2, 2), vy: rand(-3, 1), emoji: (trailCount++ % 3 === 0) ? pick(trailEmojis) : null, g: .08 });
     });
     document.addEventListener('mouseover', function (e) { ring.classList.toggle('big', !!e.target.closest('a, .bot, .card, .plan')); });
     function follow() {
@@ -514,9 +518,9 @@
     var boomEmojis = ['💥', '🔥', '🎉', '🎊', '✨', '🦖', '🍕', '🚗', '🪩', '🍾', '💣', '⚡'];
     function explode(x, y) {
       if (reduce) return;
-      for (var i = 0; i < 90; i++) {
-        var a = rand(0, Math.PI * 2), sp = rand(3, 16);
-        spawn(x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, emoji: i % 3 === 0 ? pick(boomEmojis) : null, size: rand(18, 40), decay: rand(.008, .018), g: .25 });
+      for (var i = 0; i < 30; i++) {
+        var a = rand(0, Math.PI * 2), sp = rand(3, 14);
+        spawn(x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, emoji: i % 4 === 0 ? pick(boomEmojis) : null, size: rand(18, 36), decay: rand(.015, .03), g: .25 });
       }
       var s = document.createElement('div'); s.className = 'shock'; s.style.left = x + 'px'; s.style.top = y + 'px';
       var b = document.createElement('div'); b.className = 'boom grad'; b.textContent = pick(boomWords); b.style.left = x + 'px'; b.style.top = y + 'px';
@@ -621,7 +625,7 @@
       meteor.style.opacity = mp > 0 && mp < 1 ? 1 : 0;
       meteor.style.left = (innerWidth * (.95 - mp * .45)) + 'px';
       meteor.style.top = (innerHeight * (-.15 + mp * .75)) + 'px';
-      if (mp >= 1 && !meteorHit) { meteorHit = true; explode(innerWidth * .5, innerHeight * .65); explode(innerWidth * .45, innerHeight * .7); }
+      if (mp >= 1 && !meteorHit) { meteorHit = true; explode(innerWidth * .5, innerHeight * .65); }
       if (mp < .9) meteorHit = false;
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
