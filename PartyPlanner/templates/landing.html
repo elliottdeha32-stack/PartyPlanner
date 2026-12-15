@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PartyPlanner.ai ✨ | The Future of Partying™</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      color: #fff;
+      background: #07021a;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== Background: animated gradient + floating blobs ===== */
+    .bg {
+      position: fixed; inset: 0; z-index: -2;
+      background: linear-gradient(120deg, #1a0533, #0a1a4a, #2b0a3d, #05213a);
+      background-size: 400% 400%;
+      animation: drift 18s ease infinite;
+    }
+    @keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .blob {
+      position: fixed; z-index: -1; border-radius: 50%;
+      filter: blur(90px); opacity: .55;
+      animation: float 14s ease-in-out infinite;
+    }
+    .b1 { width: 480px; height: 480px; background: #ff2fd0; top: -120px; left: -100px; }
+    .b2 { width: 420px; height: 420px; background: #2f7bff; top: 30%; right: -120px; animation-delay: -4s; }
+    .b3 { width: 380px; height: 380px; background: #00ffc3; bottom: -140px; left: 30%; animation-delay: -8s; }
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(60px,-40px) scale(1.15); }
+      66% { transform: translate(-50px,50px) scale(.9); }
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+
+    /* ===== Glass + gradient text helpers ===== */
+    .glass {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .grad {
+      background: linear-gradient(90deg, #ff5ce1, #8f6bff, #3ad7ff, #5dffb1, #ff5ce1);
+      background-size: 300% auto;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine { to { background-position: 300% center; } }
+
+    /* ===== Nav ===== */
+    nav {
+      position: sticky; top: 16px; z-index: 50;
+      max-width: 1150px; margin: 16px auto 0; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
+    .badge {
+      font-size: .65rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-left: 8px;
+      background: linear-gradient(90deg, #ff5ce1, #8f6bff); vertical-align: middle;
+    }
+    nav .links { display: flex; gap: 22px; align-items: center; }
+    nav .links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .95rem; }
+    nav .links a:hover { color: #fff; }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 700;
+      text-decoration: none; color: #fff; cursor: pointer; border: none; font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #ff2fd0, #7b5cff, #2fb6ff);
+      background-size: 200% auto;
+      box-shadow: 0 0 30px rgba(255,47,208,.5), 0 0 60px rgba(47,182,255,.3);
+      animation: shine 4s linear infinite;
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 45px rgba(255,47,208,.8), 0 0 90px rgba(47,182,255,.5); }
+    .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); }
+    .btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    .btn-sm { padding: 9px 18px; font-size: .9rem; }
+
+    /* ===== Hero ===== */
+    .hero { max-width: 1000px; margin: 0 auto; padding: 110px 24px 60px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 8px 18px; border-radius: 999px; font-size: .9rem; margin-bottom: 28px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,92,225,.5);
+      box-shadow: 0 0 20px rgba(255,92,225,.3);
+    }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -.04em; }
+    .sub { margin: 28px auto 0; max-width: 680px; font-size: 1.25rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+    .typed { color: #5dffb1; font-weight: 700; border-right: 3px solid #5dffb1; padding-right: 4px; animation: blink .8s step-end infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .cta { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .fine { margin-top: 18px; font-size: .85rem; color: rgba(255,255,255,.5); }
+
+    /* ===== Stats ===== */
+    .stats {
+      max-width: 1100px; margin: 40px auto; padding: 32px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;
+    }
+    .stat .num { font-size: 2.4rem; font-weight: 900; }
+    .stat .label { color: rgba(255,255,255,.6); font-size: .9rem; margin-top: 6px; }
+
+    /* ===== Marquee ===== */
+    .trusted { text-align: center; margin: 80px 0 20px; color: rgba(255,255,255,.5); letter-spacing: .25em; font-size: .8rem; }
+    .marquee { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+    .marquee-track { display: inline-block; animation: scroll 28s linear infinite; }
+    .marquee-track span { display: inline-block; margin: 0 40px; font-size: 1.5rem; font-weight: 800; color: rgba(255,255,255,.35); }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ===== Sections ===== */
+    section { max-width: 1150px; margin: 0 auto; padding: 90px 24px 20px; }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; text-align: center; letter-spacing: -.03em; }
+    .section-sub { text-align: center; color: rgba(255,255,255,.6); margin: 14px auto 50px; max-width: 620px; font-size: 1.1rem; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { padding: 30px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .card:hover { transform: translateY(-8px) rotate(-.5deg); border-color: rgba(255,92,225,.6); box-shadow: 0 20px 60px rgba(255,47,208,.25); }
+    .card .icon { font-size: 2.4rem; margin-bottom: 16px; display: inline-block; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: rgba(255,255,255,.65); line-height: 1.55; font-size: .97rem; }
+    .tag { display: inline-block; margin-top: 14px; font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(93,255,177,.15); color: #5dffb1; }
+
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .quote { padding: 28px; }
+    .quote .stars { color: #ffd84d; letter-spacing: 2px; margin-bottom: 12px; }
+    .quote p { line-height: 1.6; color: rgba(255,255,255,.85); font-style: italic; }
+    .quote .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: linear-gradient(135deg, #ff5ce1, #3ad7ff); }
+    .who b { display: block; }
+    .who small { color: rgba(255,255,255,.5); }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .plan { padding: 34px; text-align: center; display: flex; flex-direction: column; }
+    .plan.hot { border: 2px solid #ff5ce1; box-shadow: 0 0 50px rgba(255,92,225,.35); transform: scale(1.04); }
+    .plan .price { font-size: 3rem; font-weight: 900; margin: 14px 0; }
+    .plan ul { list-style: none; text-align: left; margin: 18px 0 28px; flex: 1; }
+    .plan li { padding: 7px 0; color: rgba(255,255,255,.75); }
+    .plan li::before { content: "✓ "; color: #5dffb1; font-weight: 800; }
+    .ribbon { font-size: .75rem; font-weight: 800; color: #ff5ce1; letter-spacing: .1em; }
+
+    .final { text-align: center; padding: 70px 30px; margin-top: 30px; }
+
+    footer { text-align: center; padding: 70px 24px 50px; color: rgba(255,255,255,.4); font-size: .85rem; line-height: 1.8; }
+
+    /* ===== Fake AI chat bubble ===== */
+    .bot {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 300px; padding: 16px 18px;
+      font-size: .9rem; cursor: pointer; animation: pop .6s 2.5s both cubic-bezier(.2,1.6,.4,1);
+    }
+    .bot .head { display: flex; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #5dffb1; box-shadow: 0 0 10px #5dffb1; }
+    .bot .msg { color: rgba(255,255,255,.8); line-height: 1.45; min-height: 2.9em; }
+    .bot .close { margin-left: auto; opacity: .6; }
+    @keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.8); } to { opacity: 1; transform: none; } }
+
+    /* sparkle trail + confetti */
+    .spark { position: fixed; pointer-events: none; z-index: 99; font-size: 14px; animation: fade 900ms forwards; }
+    @keyframes fade { to { opacity: 0; transform: translateY(-30px) scale(.3) rotate(90deg); } }
+    .confetti { position: fixed; pointer-events: none; z-index: 100; font-size: 24px; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .features, .testimonials, .pricing { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      nav .links a:not(.btn) { display: none; }
+      .plan.hot { transform: none; }
+      .bot { width: calc(100% - 44px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="grid-overlay"></div>
+
+  <nav class="glass">
+    <div class="logo">🎉 PartyPlanner<span class="grad">.ai</span><span class="badge">v4.20 BETA</span></div>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#love">Testimonials</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/login">Log in</a>
+      <a href="/register" class="btn btn-primary btn-sm party">Get Started 🚀</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="pill">🤖 NEW: Quantum-Enhanced Party Synergy™ is here ✨</div>
+    <h1>Revolutionize the way<br>the world <span class="grad">parties.</span></h1>
+    <p class="sub">
+      The world's first AI-native, cloud-first, vibe-driven event platform, powered by
+      <span class="typed" id="typed">neural waiting lists</span>
+    </p>
+    <div class="cta">
+      <a href="/register" class="btn btn-primary party">Start Partying For Free →</a>
+      <a href="/login" class="btn btn-ghost">I already party 😎</a>
+    </div>
+    <p class="fine">No credit card required. No party required either. Results not guaranteed by physics.</p>
+  </header>
+
+  <div class="stats glass reveal">
+    <div class="stat"><div class="num grad" data-count="10000000" data-suffix="+">0</div><div class="label">Parties planned (probably)</div></div>
+    <div class="stat"><div class="num grad" data-count="99.97" data-suffix="%" data-decimals="2">0</div><div class="label">Vibe accuracy</div></div>
+    <div class="stat"><div class="num grad" data-count="4200000000" data-suffix="">0</div><div class="label">Snacks allocated by AI</div></div>
+    <div class="stat"><div class="num grad" data-count="0" data-suffix="">0</div><div class="label">Bugs (allegedly)</div></div>
+  </div>
+
+  <p class="trusted">TRUSTED BY THE WORLD'S MOST VISIONARY PARTY-ADJACENT ORGANISATIONS</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
+      <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>◈ Disruptr.io</span>
+      <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
+      <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>◈ Disruptr.io</span>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Features that are <span class="grad">literally insane</span></h2>
+    <p class="section-sub">We asked a large language model what a party is. Then we built everything it said.</p>
+    <div class="features">
+      <div class="card glass reveal"><div class="icon">🧠</div><h3>Neural Waiting List™</h3><p>A 400-billion-parameter transformer decides who gets in. Under the hood it's sorted by time, but it <i>feels</i> smarter.</p><span class="tag">AI-POWERED</span></div>
+      <div class="card glass reveal"><div class="icon">⛓️</div><h3>Blockchain RSVPs</h3><p>Every "Accept" is immutably etched into the distributed ledger of our SQLite file. Decentralised to one laptop.</p><span class="tag">WEB3 READY</span></div>
+      <div class="card glass reveal"><div class="icon">🍕</div><h3>Predictive Snack Allocation</h3><p>Our models predict who brings the chips before they even know it themselves. Accuracy: vibes.</p><span class="tag">PATENT PENDING</span></div>
+      <div class="card glass reveal"><div class="icon">🌌</div><h3>Multiverse Date Planning</h3><p>We compute the optimal party date across 14 million parallel timelines. In this one, it's Saturday.</p><span class="tag">QUANTUM</span></div>
+      <div class="card glass reveal"><div class="icon">🔮</div><h3>Vibe Forecasting</h3><p>Real-time vibe telemetry streamed at 240 vibes per second to our edge-deployed vibe lake.</p><span class="tag">REAL-TIME</span></div>
+      <div class="card glass reveal"><div class="icon">🛡️</div><h3>Military-Grade Fun Encryption</h3><p>Your fun is protected by 4096-bit encryption and a CSRF token. Mostly the CSRF token.</p><span class="tag">ENTERPRISE</span></div>
+    </div>
+  </section>
+
+  <section id="love">
+    <h2>Loved by <span class="grad">thought leaders</span></h2>
+    <p class="section-sub">Real quotes from real people we definitely did not generate.</p>
+    <div class="testimonials">
+      <div class="quote glass reveal"><div class="stars">★★★★★</div><p>"I used to plan parties with a group chat. Now I plan them with a paradigm shift. 10x founder, 10x parties."</p><div class="who"><div class="avatar">🧑‍💼</div><div><b>Chad V.</b><small>Founder of 7 stealth startups</small></div></div></div>
+      <div class="quote glass reveal"><div class="stars">★★★★★</div><p>"As a Party Scientist, I can confirm this is the most advanced use of a form with a submit button I have ever seen."</p><div class="who"><div class="avatar">👩‍🔬</div><div><b>Dr. Karen M., PhD</b><small>Chief Party Officer</small></div></div></div>
+      <div class="quote glass reveal"><div class="stars">★★★★☆</div><p>"I don't know what any of this means but the colours are very nice. Proud of you sweetie."</p><div class="who"><div class="avatar">👵</div><div><b>My Mom</b><small>Early investor</small></div></div></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing that <span class="grad">scales with your vibe</span></h2>
+    <p class="section-sub">Choose the plan that best aligns with your long-term party strategy.</p>
+    <div class="pricing">
+      <div class="plan glass reveal">
+        <div class="ribbon">STARTER</div><div class="price">€0</div><p>For casual hangs</p>
+        <ul><li>Unlimited parties</li><li>Unlimited guests (up to max_guests)</li><li>Basic vibes</li></ul>
+        <a href="/register" class="btn btn-ghost">Get started</a>
+      </div>
+      <div class="plan glass hot reveal">
+        <div class="ribbon">🔥 MOST POPULAR 🔥</div><div class="price grad">€∞</div><p>For serious partiers</p>
+        <ul><li>Everything in Starter</li><li>AI-generated excuses to decline</li><li>Priority vibes</li><li>A badge that says PRO</li></ul>
+        <a href="/register" class="btn btn-primary party">Go Pro 🚀</a>
+      </div>
+      <div class="plan glass reveal">
+        <div class="ribbon">ENTERPRISE</div><div class="price">Ask</div><p>For party conglomerates</p>
+        <ul><li>Everything in Pro</li><li>Dedicated Vibe Engineer</li><li>SLA: 99.9% fun uptime</li><li>Contact your local wizard</li></ul>
+        <a href="/register" class="btn btn-ghost">Contact sales</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="final glass reveal">
+      <h2>The future of partying is <span class="grad">now.</span></h2>
+      <p class="section-sub">Join 10,000,000+ visionaries who have already disrupted their weekends.</p>
+      <a href="/register" class="btn btn-primary party">Claim My Party Destiny ✨</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 PartyPlanner.ai: Built with ❤️, 🤖 and 47 prompts.<br>
+    Disclaimer: every statistic on this page was hallucinated. Behind this button is a plain HTML form. Enjoy. 🎉
+  </footer>
+
+  <div class="bot glass" id="bot">
+    <div class="head"><span class="dot"></span> PartyGPT <span class="close" id="botClose">✕</span></div>
+    <div class="msg" id="botMsg">👋 Hi! I'm PartyGPT. Click me to synergise your vibe.</div>
+  </div>
+
+  <script>
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Typing effect cycling through buzzwords
+    var words = ['neural waiting lists', 'blockchain RSVPs', 'AI snack allocation', 'quantum date polls',
+                 'Web3 guest lists', 'vibe-as-a-service', 'hyper-personalised confetti'];
+    var typed = document.getElementById('typed');
+    var w = 0, c = words[0].length, deleting = true;
+    function tick() {
+      var word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (deleting) { c--; if (c < 0) { deleting = false; w = (w + 1) % words.length; c = 0; } }
+      else { c++; if (c > words[w].length) { deleting = true; setTimeout(tick, 1600); return; } }
+      setTimeout(tick, deleting ? 35 : 75);
+    }
+    if (!reduce) setTimeout(tick, 1600);
+
+    // Count-up stats + reveal on scroll
+    function countUp(el) {
+      var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0'), start = null;
+      function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / 2000, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + el.dataset.suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        observer.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+    // Sparkle cursor trail
+    var last = 0, sparks = ['✨', '⭐', '💫', '🎉'];
+    if (!reduce) document.addEventListener('mousemove', function (e) {
+      var now = Date.now(); if (now - last < 45) return; last = now;
+      var s = document.createElement('div');
+      s.className = 'spark'; s.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      document.body.appendChild(s); setTimeout(function () { s.remove(); }, 900);
+    });
+
+    // Confetti explosion before following "party" buttons
+    var bits = ['🎉', '🎊', '🥳', '🍾', '✨', '🍕', '🪩'];
+    document.querySelectorAll('.party').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        if (reduce) return;
+        e.preventDefault();
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        for (var i = 0; i < 40; i++) {
+          var p = document.createElement('div');
+          p.className = 'confetti'; p.textContent = bits[i % bits.length];
+          p.style.left = x + 'px'; p.style.top = y + 'px';
+          document.body.appendChild(p);
+          var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
+          p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
+                     { transform: 'translate(' + Math.cos(ang) * dist + 'px,' + (Math.sin(ang) * dist + 200) + 'px) rotate(' + (Math.random() * 720) + 'deg)', opacity: 0 }],
+                    { duration: 1000 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' });
+        }
+        setTimeout(function () { window.location.href = btn.getAttribute('href'); }, 900);
+      });
+    });
+
+    // PartyGPT: confidently wrong answers
+    var replies = [
+      '🤖 Based on my analysis, your party has a 97.3% chance of being a party.',
+      '🤖 I have optimised your guest list using 14 layers of attention. It is now in alphabetical order.',
+      '🤖 Great question! Snacks are a social construct. Bring chips anyway.',
+      '🤖 Synergy levels critical. Recommend immediate dancing.',
+      '🤖 As a large party model, I cannot attend, but I can hallucinate that I did.',
+      '🤖 I have reached AGI. It stands for Amazing Gathering Initiative.',
+      '🤖 Fun fact: 100% of parties planned here happened in at least one timeline.'
+    ];
+    var r = 0, msg = document.getElementById('botMsg'), bot = document.getElementById('bot');
+    bot.addEventListener('click', function () {
+      msg.textContent = '🤖 Thinking really hard...';
+      setTimeout(function () { msg.textContent = replies[r]; r = (r + 1) % replies.length; }, 700);
+    });
+    document.getElementById('botClose').addEventListener('click', function (e) { e.stopPropagation(); bot.remove(); });
+  </script>
+</body>
+</html>
