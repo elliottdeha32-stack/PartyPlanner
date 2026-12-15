@@ -25,7 +25,7 @@ def waiting_order(event):
     # Accepted guests (organiser excluded) that are not confirmed, in waiting list order.
     waiting = Invitation.objects.filter(event=event, status='accepted', confirmed=False)
     waiting = waiting.exclude(user=event.organiser).select_related('event', 'user')
-    return sorted(waiting, key=lambda i: (-i.priority, fairness_score(i), i.accepted_at, i.id))
+    return sorted(waiting, key=lambda i: (-i.priority, fairness_score(i), i.id))
 
 
 def pick_groups(groups, free):

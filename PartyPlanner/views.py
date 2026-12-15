@@ -30,7 +30,7 @@ def register_view(request):
     if request.method == 'POST':
         entered_username = request.POST.get('username', '').strip()
         entered_password = request.POST.get('password', '')
-        confirm_password = request.POST.get('password_check', '')
+        confirm_password = request.POST.get('password_confirm', '')
         error = None
         if entered_username == '':
             error = 'Please choose a username.'
@@ -68,7 +68,7 @@ def welcome_view(request):
 
     category = request.GET.get('category', '')
     invitations = []
-    invitation_list = Invitation.objects.filter(user=user).select_related('event', 'event__organiser')
+    invitation_list = Invitation.objects.filter(event__organiser=user).select_related('event', 'event__organiser')
     if category != '':
         invitation_list = invitation_list.filter(event__category=category)
     for invitation in invitation_list.order_by('event__date'):

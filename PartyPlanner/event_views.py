@@ -113,7 +113,7 @@ def create_event_view(request):
     if event_date is not None and event_date < date.today() and getattr(settings, 'BLOCK_PAST_DATES', False):
         errors.append('Date not valid: this date is in the past.')
 
-    max_guests = parse_int(max_guests_text)
+    max_guests = parse_int(max_guests_text, minimum=1)
     if max_guests is None:
         errors.append('The maximum number of guests must be a whole number, 0 or more (0 is allowed).')
 
@@ -208,7 +208,7 @@ def event_view(request):
 
     is_organiser = (event.organiser == user)
     my_invitations = Invitation.objects.filter(event=event, user=user)
-    if not is_organiser and len(my_invitations) == 0:
+    if not is_organiser and len(my_invitations) > 1:
         return redirect('/welcome')
 
     template_values = {'user': user, 'event': event, 'is_organiser': is_organiser,
@@ -279,7 +279,6 @@ def respond_view(request):
         invitation.status = 'declined'
         invitation.confirmed = False
         invitation.save()
-        rebalance(event)
     elif answer == 'companions' and invitation.status == 'accepted' and not is_organiser:
         if companions != invitation.companions:
             invitation.companions = companions
