@@ -3,7 +3,9 @@ from django.shortcuts import render, redirect
 from PartyPlanner.logic import get_status_text
 from PartyPlanner.models import User, Event, Invitation
 
+
 def get_logged_user(request):
+    # Returns the logged-in User, or None if nobody is logged in.
     if 'user_id' in request.session:
         users = User.objects.filter(id=request.session['user_id'])
         if len(users) == 1:
@@ -30,7 +32,7 @@ def register_view(request):
     if request.method == 'POST':
         entered_username = request.POST.get('username', '').strip()
         entered_password = request.POST.get('password', '')
-        confirm_password = request.POST.get('password_confirm', '')
+        confirm_password = request.POST.get('password_check', '')
         error = None
         if entered_username == '':
             error = 'Please choose a username.'
@@ -49,7 +51,7 @@ def register_view(request):
         else:
             new_user = User(name=entered_username, password=make_password(entered_password))
             new_user.save()
-            request.session['user_id'] = new_user.id  
+            request.session['user_id'] = new_user.id
             return redirect('/welcome')
     else:
         return render(request, 'register.html')
@@ -66,16 +68,13 @@ def welcome_view(request):
     if user is None:
         return redirect('/login')
 
-    category = request.GET.get('category', '')
+    # The events the logged-in user is invited to, with their status text.
     invitations = []
-    invitation_list = Invitation.objects.filter(event__organiser=user).select_related('event', 'event__organiser')
-    if category != '':
-        invitation_list = invitation_list.filter(event__category=category)
-    for invitation in invitation_list.order_by('event__date'):
-        invitations.append({'event': invitation.event, 'status': get_status_text(invitation), 'answer': invitation.status})
+    for invitation in Invitation.objects.filter(event__organiser=user).order_by('event__date'):
+        invitations.append({'event': invitation.event, 'status': get_status_text(invitation)})
 
+    # The events the logged-in user organises.
     organised_events = Event.objects.filter(organiser=user).order_by('date')
 
-    template_values = {'user': user, 'invitations': invitations, 'organised_events': organised_events,
-                       'categories': Event.CATEGORY_CHOICES[1:], 'category': category}
+    template_values = {'user': user, 'invitations': invitations, 'organised_events': organised_events}
     return render(request, 'welcome.html', template_values)

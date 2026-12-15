@@ -6,16 +6,8 @@
   <body>
     <p>Logged in as <b>{{ user.name }}</b> | <a href="/welcome">My events</a> | <a href="/create_event">Create an event</a> | <a href="/logout">Logout</a></p>
     <h1>{{ event.name }}</h1>
-    {% if messages %}<ul>{% for m in messages %}<li><b>{{ m }}</b></li>{% endfor %}</ul>{% endif %}
-    <p>Date: {% if event.poll_open %}to be decided (see the poll below){% else %}{{ event.date|date:"d/m/Y" }}{% endif %}
-       | Location: {{ event.location }} (<a href="{{ map_url }}" target="_blank">map</a>)
-       | Organiser: {{ event.organiser.name }}</p>
-    {% if category_label %}<p>Category: {{ category_label }}</p>{% endif %}
-    {% if event.description %}<p>{{ event.description|linebreaksbr }}</p>{% endif %}
-    <p>Maximum guests (not counting the organiser): {{ event.max_guests }}
-       {% if event.max_companions %}| Plus-ones allowed per guest: {{ event.max_companions }}{% endif %}
-       {% if event.recurrence != 'none' or event.series_root %}| Recurring: weekly{% endif %}</p>
-    <p><a href="/event.ics?id={{ event.id }}">Add to my calendar (.ics)</a></p>
+    <p>Date: {{ event.date|date:"d/m/Y" }} | Location: {{ event.location }} | Organiser: {{ event.organiser.name }}</p>
+    <p>Maximum guests (not counting the organiser): {{ event.max_guests }}</p>
 
     {% if invitation %}
     <h2>My invitation</h2>
@@ -23,39 +15,8 @@
     <form action="/respond" method="post">
       {% csrf_token %}
       <input type="hidden" name="id" value="{{ event.id }}">
-      {% if can_bring_companions %}
-      People coming with me:
-      <select name="companions">
-        {% for n in companion_choices %}<option value="{{ n }}"{% if n == invitation.companions %} selected{% endif %}>{{ n }}</option>{% endfor %}
-      </select>
-      {% endif %}
       <button type="submit" name="answer" value="accept">Accept</button>
       <button type="submit" name="answer" value="decline">Decline</button>
-      {% if can_bring_companions and invitation.status == 'accepted' %}
-      <button type="submit" name="answer" value="companions">Update the number of people</button>
-      {% endif %}
-    </form>
-    {% endif %}
-
-    {% if poll_rows %}
-    <h2>Date poll{% if not event.poll_open %} (closed){% endif %}</h2>
-    <form action="/vote" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="id" value="{{ event.id }}">
-      <table border="1" cellpadding="5">
-        <tr><th>Date</th><th>Available</th><th>Who</th>{% if event.poll_open and is_organiser %}<th>Final date</th>{% endif %}</tr>
-        {% for r in poll_rows %}
-        <tr>
-          <td>{{ r.option.date|date:"d/m/Y" }}{% if r == best_poll_row %} (best){% endif %}</td>
-          <td>{% if event.poll_open %}<input type="checkbox" name="avail_{{ r.option.id }}"{% if r.mine %} checked{% endif %}> {% endif %}{{ r.yes_count }}</td>
-          <td>{% for u in r.yes_users %}{{ u.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
-          {% if event.poll_open and is_organiser %}
-          <td><button type="submit" formaction="/finalise_date" name="option" value="{{ r.option.id }}">Choose this date</button></td>
-          {% endif %}
-        </tr>
-        {% endfor %}
-      </table>
-      {% if event.poll_open %}<p><input type="submit" value="Save my availabilities"></p>{% endif %}
     </form>
     {% endif %}
 
@@ -63,102 +24,13 @@
     <h2>Overview (only for the organiser)</h2>
     <p>Spots left: {{ spots_left }}</p>
     <h3>Confirmed</h3>
-    <ul>{% for r in confirmed %}<li>{{ r.user.name }}{% if r.user == event.organiser %} (organiser){% else %}{% if r.size > 1 %} (+{{ r.size|add:"-1" }}){% endif %} - {{ r.stats }}{% endif %}</li>{% empty %}<li>-</li>{% endfor %}</ul>
+    <ul>{% for u in confirmed %}<li>{{ u.name }}{% if u == event.organiser %} (organiser){% endif %}</li>{% empty %}<li>-</li>{% endfor %}</ul>
     <h3>Waiting list</h3>
-    <ol>{% for r in waiting %}<li>{{ r.user.name }}{% if r.size > 1 %} (+{{ r.size|add:"-1" }}){% endif %} - {{ r.stats }}</li>{% empty %}<li>-</li>{% endfor %}</ol>
+    <ol>{% for u in waiting %}<li>{{ u.name }}</li>{% empty %}<li>-</li>{% endfor %}</ol>
     <h3>Declined</h3>
-    <ul>{% for r in declined %}<li>{{ r.user.name }} - {{ r.stats }}</li>{% empty %}<li>-</li>{% endfor %}</ul>
+    <ul>{% for u in declined %}<li>{{ u.name }}</li>{% empty %}<li>-</li>{% endfor %}</ul>
     <h3>No reply yet</h3>
-    <ul>{% for r in unanswered %}<li>{{ r.user.name }} - {{ r.stats }}</li>{% empty %}<li>-</li>{% endfor %}</ul>
-
-    <h2>Manage invitations</h2>
-    <form action="/invite" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="id" value="{{ event.id }}">
-      <p>Invite more users (usernames separated by commas): <input type="text" name="invitees" size="40">
-      <input type="submit" value="Invite"></p>
-    </form>
-    <table border="1" cellpadding="5">
-      <tr><th>Guest</th><th>Priority on the waiting list (higher goes first)</th><th></th></tr>
-      {% for i in all_invitations %}
-      <tr>
-        <td>{{ i.user.name }}</td>
-        <td>
-          <form action="/priority" method="post">
-            {% csrf_token %}
-            <input type="hidden" name="id" value="{{ event.id }}">
-            <input type="hidden" name="invitation" value="{{ i.id }}">
-            <input type="number" name="priority" value="{{ i.priority }}" style="width:5em">
-            <input type="submit" value="Save">
-          </form>
-        </td>
-        <td>
-          <form action="/remove_invitation" method="post">
-            {% csrf_token %}
-            <input type="hidden" name="id" value="{{ event.id }}">
-            <input type="hidden" name="invitation" value="{{ i.id }}">
-            <input type="submit" value="Withdraw invitation">
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% endif %}
-
-    <h2>Things to bring</h2>
-    <table border="1" cellpadding="5">
-      <tr><th>Item</th><th>Needed</th><th>Still needed</th><th>Brought by</th>{% if can_claim %}<th>I bring</th>{% endif %}{% if is_organiser %}<th></th>{% endif %}</tr>
-      {% for r in items %}
-      <tr>
-        <td>{{ r.item.name }}</td>
-        <td>{{ r.item.quantity }}</td>
-        <td>{{ r.remaining }}</td>
-        <td>{% for c in r.claims %}{{ c.user.name }} ({{ c.quantity }}){% if not forloop.last %}, {% endif %}{% endfor %}</td>
-        {% if can_claim %}
-        <td>
-          <form action="/claim_item" method="post">
-            {% csrf_token %}
-            <input type="hidden" name="item" value="{{ r.item.id }}">
-            <input type="number" name="quantity" min="0" value="{{ r.mine }}" style="width:5em">
-            <input type="submit" value="Save">
-          </form>
-        </td>
-        {% endif %}
-        {% if is_organiser %}
-        <td>
-          <form action="/delete_item" method="post">
-            {% csrf_token %}
-            <input type="hidden" name="id" value="{{ event.id }}">
-            <input type="hidden" name="item" value="{{ r.item.id }}">
-            <input type="submit" value="Remove">
-          </form>
-        </td>
-        {% endif %}
-      </tr>
-      {% empty %}
-      <tr><td colspan="6">Nothing yet.</td></tr>
-      {% endfor %}
-    </table>
-    {% if is_organiser %}
-    <form action="/add_item" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="id" value="{{ event.id }}">
-      <p>Add an item: <input type="text" name="name" maxlength="50"> Quantity: <input type="number" name="quantity" min="1" value="1" style="width:5em">
-      <input type="submit" value="Add"></p>
-    </form>
-    {% endif %}
-
-    {% if series %}
-    <h2>Recurring series</h2>
-    <ul>{% for s in series %}<li><a href="/event?id={{ s.id }}">{{ s.date|date:"d/m/Y" }}</a>{% if s == event %} (this session){% endif %}</li>{% endfor %}</ul>
-    {% if is_organiser %}
-    <form action="/next_session" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="id" value="{{ event.id }}">
-      <input type="submit" value="Create the next weekly session">
-    </form>
-    <p>Spots on the waiting list favour guests who attended fewer previous sessions of the series.</p>
-    {% endif %}
+    <ul>{% for u in unanswered %}<li>{{ u.name }}</li>{% empty %}<li>-</li>{% endfor %}</ul>
     {% endif %}
   </body>
 </html>

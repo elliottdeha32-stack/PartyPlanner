@@ -8,14 +8,6 @@
     <h1>Welcome {{ user.name }}!</h1>
 
     <h2>Events I'm invited to</h2>
-    <form action="/welcome" method="get">
-      Filter by category:
-      <select name="category">
-        <option value="">All</option>
-        {% for key, label in categories %}<option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ label }}</option>{% endfor %}
-      </select>
-      <input type="submit" value="Filter">
-    </form>
     {% if invitations %}
     <table border="1" cellpadding="5">
       <tr>
@@ -28,7 +20,7 @@
       {% for invitation in invitations %}
       <tr>
         <td><a href="/event?id={{ invitation.event.id }}">{{ invitation.event.name }}</a></td>
-        <td>{% if invitation.event.poll_open %}To be decided (poll){% else %}{{ invitation.event.date|date:"d/m/Y" }}{% endif %}</td>
+        <td>{{ invitation.event.date|date:"d/m/Y" }}</td>
         <td>{{ invitation.event.location }}</td>
         <td>{{ invitation.event.organiser.name }}</td>
         <td>{{ invitation.status }}</td>
@@ -36,14 +28,14 @@
       {% endfor %}
     </table>
     {% else %}
-    <p>You have not been invited to any event{% if category %} in this category{% endif %} yet.</p>
+    <p>You have not been invited to any event yet.</p>
     {% endif %}
 
     <h2>Events I organise</h2>
     {% if organised_events %}
     <ul>
       {% for event in organised_events %}
-      <li><a href="/event?id={{ event.id }}">{{ event.name }}</a> - {% if event.poll_open %}date to be decided{% else %}{{ event.date|date:"d/m/Y" }}{% endif %} - {{ event.location }}</li>
+      <li><a href="/event?id={{ event.id }}">{{ event.name }}</a> - {{ event.date|date:"d/m/Y" }} - {{ event.location }}</li>
       {% endfor %}
     </ul>
     {% else %}
