@@ -60,7 +60,7 @@ def register_view(request):
 def logout_view(request):
     if 'user_id' in request.session:
         del request.session['user_id']
-    return render(request, 'logout.html')
+    return redirect('/login')
 
 
 def welcome_view(request):
@@ -70,7 +70,7 @@ def welcome_view(request):
 
     # The events the logged-in user is invited to, with their status text.
     invitations = []
-    for invitation in Invitation.objects.filter(event__organiser=user).order_by('event__date'):
+    for invitation in Invitation.objects.filter(user=user).order_by('event__date'):
         invitations.append({'event': invitation.event, 'status': get_status_text(invitation)})
 
     # The events the logged-in user organises.

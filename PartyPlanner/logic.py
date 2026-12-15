@@ -7,7 +7,7 @@ def waiting_list(event):
     waiting = Invitation.objects.filter(event=event, status='accepted', confirmed=False)
     waiting = waiting.exclude(user=event.organiser)
     # First come, first served: whoever accepted first gets the next free spot.
-    return waiting.order_by('id')
+    return waiting.order_by('accepted_at', 'id')
 
 
 def confirmed_count(event):

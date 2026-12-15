@@ -76,7 +76,7 @@ def create_event_view(request):
     except ValueError:
         errors.append('Date not valid.')
 
-    max_guests = parse_int(max_guests_text, minimum=1)
+    max_guests = parse_int(max_guests_text)
     if max_guests is None:
         errors.append('The maximum number of guests must be a whole number, 0 or more (0 is allowed).')
 
@@ -133,7 +133,7 @@ def event_view(request):
     # Only the organiser and the invited users may see the page.
     is_organiser = (event.organiser == user)
     my_invitations = Invitation.objects.filter(event=event, user=user)
-    if not is_organiser and len(my_invitations) > 1:
+    if not is_organiser and len(my_invitations) == 0:
         return redirect('/welcome')
 
     template_values = {'user': user, 'event': event, 'is_organiser': is_organiser}
@@ -181,5 +181,6 @@ def respond_view(request):
         invitation.status = 'declined'
         invitation.confirmed = False
         invitation.save()
+        rebalance(event)
 
     return back_to_event(event_id)
