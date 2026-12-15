@@ -3,151 +3,207 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PartyPlanner.ai ✨ | The Future of Partying™</title>
+  <title>🚀✨ PartyPlanner.ai ✨🚀 | The Future of Partying™ | AGI Edition</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      color: #fff;
-      background: #07021a;
-      overflow-x: hidden;
-      min-height: 100vh;
+      color: #fff; background: #07021a; overflow-x: hidden; min-height: 100vh;
+    }
+    #page.shake { animation: shake .4s; }
+    @keyframes shake {
+      0%,100% { transform: translate(0,0); } 20% { transform: translate(-12px,8px) rotate(-.6deg); }
+      40% { transform: translate(10px,-10px) rotate(.6deg); } 60% { transform: translate(-8px,-6px); } 80% { transform: translate(6px,10px); }
     }
 
-    /* ===== Background: animated gradient + floating blobs ===== */
+    /* ===== Background chaos ===== */
     .bg {
-      position: fixed; inset: 0; z-index: -2;
-      background: linear-gradient(120deg, #1a0533, #0a1a4a, #2b0a3d, #05213a);
-      background-size: 400% 400%;
-      animation: drift 18s ease infinite;
+      position: fixed; inset: 0; z-index: -3;
+      background: linear-gradient(120deg, #1a0533, #0a1a4a, #2b0a3d, #05213a, #33051f);
+      background-size: 400% 400%; animation: drift 12s ease infinite;
     }
     @keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .blob {
-      position: fixed; z-index: -1; border-radius: 50%;
-      filter: blur(90px); opacity: .55;
-      animation: float 14s ease-in-out infinite;
-    }
+    .blob { position: fixed; z-index: -2; border-radius: 50%; filter: blur(90px); opacity: .55; animation: float 10s ease-in-out infinite; }
     .b1 { width: 480px; height: 480px; background: #ff2fd0; top: -120px; left: -100px; }
-    .b2 { width: 420px; height: 420px; background: #2f7bff; top: 30%; right: -120px; animation-delay: -4s; }
-    .b3 { width: 380px; height: 380px; background: #00ffc3; bottom: -140px; left: 30%; animation-delay: -8s; }
+    .b2 { width: 420px; height: 420px; background: #2f7bff; top: 30%; right: -120px; animation-delay: -3s; }
+    .b3 { width: 380px; height: 380px; background: #00ffc3; bottom: -140px; left: 30%; animation-delay: -6s; }
     @keyframes float {
-      0%,100% { transform: translate(0,0) scale(1); }
-      33% { transform: translate(60px,-40px) scale(1.15); }
-      66% { transform: translate(-50px,50px) scale(.9); }
+      0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(90px,-60px) scale(1.25); } 66% { transform: translate(-70px,70px) scale(.85); }
     }
     .grid-overlay {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      position: fixed; inset: -50%; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px; animation: gridmove 6s linear infinite;
     }
+    @keyframes gridmove { to { transform: translate(48px,48px); } }
+    .floaty { position: fixed; z-index: -1; font-size: 34px; opacity: .45; pointer-events: none; animation: rise linear infinite; }
+    @keyframes rise { from { transform: translateY(110vh) rotate(0); } to { transform: translateY(-20vh) rotate(720deg); } }
 
-    /* ===== Glass + gradient text helpers ===== */
+    #fx { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+    .snake { position: fixed; left: 0; top: 0; z-index: 91; pointer-events: none; font-size: 26px; will-change: transform; }
+    .ring { position: fixed; left: 0; top: 0; z-index: 92; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+            border: 2px solid #5dffb1; box-shadow: 0 0 20px #5dffb1, inset 0 0 20px #ff5ce1; pointer-events: none; transition: width .2s, height .2s, margin .2s; }
+    .ring.big { width: 90px; height: 90px; margin: -45px 0 0 -45px; border-color: #ff5ce1; }
+    .shock { position: fixed; z-index: 93; border-radius: 50%; border: 6px solid #fff; pointer-events: none; transform: translate(-50%,-50%); animation: shock .6s ease-out forwards; }
+    @keyframes shock { from { width: 0; height: 0; opacity: 1; } to { width: 420px; height: 420px; opacity: 0; border-width: 1px; } }
+    .boom { position: fixed; z-index: 94; pointer-events: none; font-weight: 900; font-size: 54px; transform: translate(-50%,-50%);
+            text-shadow: 0 0 20px #ff2fd0, 4px 4px 0 #000; animation: boom .9s ease-out forwards; }
+    @keyframes boom { 0% { transform: translate(-50%,-50%) scale(.2) rotate(-20deg); opacity: 1; } 40% { transform: translate(-50%,-50%) scale(1.4) rotate(8deg); }
+                      100% { transform: translate(-50%,-160%) scale(1) rotate(0); opacity: 0; } }
+    .flash { position: fixed; inset: 0; z-index: 89; pointer-events: none; background: #fff; animation: flash .25s forwards; }
+    @keyframes flash { from { opacity: .35; } to { opacity: 0; } }
+
+    /* ===== Helpers ===== */
     .glass {
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.15);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-radius: 24px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 24px;
       box-shadow: 0 8px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
     }
     .grad {
-      background: linear-gradient(90deg, #ff5ce1, #8f6bff, #3ad7ff, #5dffb1, #ff5ce1);
-      background-size: 300% auto;
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent;
-      animation: shine 6s linear infinite;
+      background: linear-gradient(90deg, #ff5ce1, #8f6bff, #3ad7ff, #5dffb1, #ffd84d, #ff5ce1);
+      background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shine 3s linear infinite;
     }
     @keyframes shine { to { background-position: 300% center; } }
+    .wiggle { display: inline-block; animation: wiggle 1.2s ease-in-out infinite; }
+    @keyframes wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.1); } }
+    .spin { display: inline-block; animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== Nav ===== */
-    nav {
-      position: sticky; top: 16px; z-index: 50;
-      max-width: 1150px; margin: 16px auto 0; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
+    /* ===== Top bar ===== */
+    .progress { position: fixed; top: 0; left: 0; height: 5px; z-index: 100; width: 0;
+                background: linear-gradient(90deg, #ff2fd0, #ffd84d, #5dffb1, #3ad7ff); box-shadow: 0 0 15px #ff2fd0; }
+    .progress-label { position: fixed; top: 8px; right: 12px; z-index: 100; font-size: .72rem; font-weight: 800; color: #5dffb1; text-shadow: 0 0 8px #000; }
+    .ticker { background: linear-gradient(90deg, #ff2fd0, #7b5cff); font-weight: 800; font-size: .85rem; padding: 8px 0; overflow: hidden; white-space: nowrap; }
+    .ticker div { display: inline-block; animation: scroll 22s linear infinite; }
+    .ticker span { margin: 0 30px; }
+
+    nav { position: sticky; top: 16px; z-index: 50; max-width: 1150px; margin: 16px auto 0; padding: 14px 24px;
+          display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
-    .badge {
-      font-size: .65rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-left: 8px;
-      background: linear-gradient(90deg, #ff5ce1, #8f6bff); vertical-align: middle;
-    }
+    .badge { font-size: .65rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-left: 8px; background: linear-gradient(90deg, #ff5ce1, #8f6bff); vertical-align: middle; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 18px #ff5ce1; transform: scale(1.1); } }
     nav .links { display: flex; gap: 22px; align-items: center; }
     nav .links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .95rem; }
     nav .links a:hover { color: #fff; }
 
-    /* ===== Buttons ===== */
-    .btn {
-      display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 700;
-      text-decoration: none; color: #fff; cursor: pointer; border: none; font-size: 1rem;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-primary {
-      background: linear-gradient(90deg, #ff2fd0, #7b5cff, #2fb6ff);
-      background-size: 200% auto;
-      box-shadow: 0 0 30px rgba(255,47,208,.5), 0 0 60px rgba(47,182,255,.3);
-      animation: shine 4s linear infinite;
-    }
-    .btn-primary:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 45px rgba(255,47,208,.8), 0 0 90px rgba(47,182,255,.5); }
+    .btn { display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; color: #fff; cursor: pointer; border: none; font-size: 1rem; transition: transform .2s, box-shadow .2s; }
+    .btn-primary { background: linear-gradient(90deg, #ff2fd0, #7b5cff, #2fb6ff, #ff2fd0); background-size: 300% auto;
+                   box-shadow: 0 0 30px rgba(255,47,208,.5), 0 0 60px rgba(47,182,255,.3); animation: shine 3s linear infinite; }
+    .btn-primary:hover { transform: translateY(-4px) scale(1.08) rotate(-2deg); box-shadow: 0 0 50px rgba(255,47,208,.9), 0 0 100px rgba(47,182,255,.6); }
     .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); }
-    .btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-2px) rotate(2deg); }
     .btn-sm { padding: 9px 18px; font-size: .9rem; }
 
     /* ===== Hero ===== */
-    .hero { max-width: 1000px; margin: 0 auto; padding: 110px 24px 60px; text-align: center; }
-    .pill {
-      display: inline-block; padding: 8px 18px; border-radius: 999px; font-size: .9rem; margin-bottom: 28px;
-      background: rgba(255,255,255,.08); border: 1px solid rgba(255,92,225,.5);
-      box-shadow: 0 0 20px rgba(255,92,225,.3);
-    }
+    .hero { max-width: 1000px; margin: 0 auto; padding: 90px 24px 60px; text-align: center; position: relative; }
+    .orbit { position: relative; width: 130px; height: 130px; margin: 0 auto 30px; }
+    .orbit .core { position: absolute; inset: 0; display: grid; place-items: center; font-size: 70px; animation: wiggle 1.5s infinite; }
+    .orbit .sat { position: absolute; left: 50%; top: 50%; font-size: 28px; margin: -14px; animation: orbit 4s linear infinite; }
+    @keyframes orbit { from { transform: rotate(0) translateX(95px) rotate(0); } to { transform: rotate(360deg) translateX(95px) rotate(-360deg); } }
+    .pill { display: inline-block; padding: 8px 18px; border-radius: 999px; font-size: .9rem; margin-bottom: 28px; background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,92,225,.5); box-shadow: 0 0 20px rgba(255,92,225,.3); animation: pulse 2s infinite; }
     h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -.04em; }
+    h1 .letter { display: inline-block; animation: bounce 1.6s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
     .sub { margin: 28px auto 0; max-width: 680px; font-size: 1.25rem; color: rgba(255,255,255,.75); line-height: 1.6; }
     .typed { color: #5dffb1; font-weight: 700; border-right: 3px solid #5dffb1; padding-right: 4px; animation: blink .8s step-end infinite; }
     @keyframes blink { 50% { border-color: transparent; } }
     .cta { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .fine { margin-top: 18px; font-size: .85rem; color: rgba(255,255,255,.5); }
 
-    /* ===== Stats ===== */
-    .stats {
-      max-width: 1100px; margin: 40px auto; padding: 32px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;
-    }
+    .stats { max-width: 1100px; margin: 40px auto; padding: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
     .stat .num { font-size: 2.4rem; font-weight: 900; }
     .stat .label { color: rgba(255,255,255,.6); font-size: .9rem; margin-top: 6px; }
 
-    /* ===== Marquee ===== */
     .trusted { text-align: center; margin: 80px 0 20px; color: rgba(255,255,255,.5); letter-spacing: .25em; font-size: .8rem; }
-    .marquee { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
-    .marquee-track { display: inline-block; animation: scroll 28s linear infinite; }
+    .marquee { overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-block; animation: scroll 20s linear infinite; }
+    .marquee.rev .marquee-track { animation-direction: reverse; }
     .marquee-track span { display: inline-block; margin: 0 40px; font-size: 1.5rem; font-weight: 800; color: rgba(255,255,255,.35); }
     @keyframes scroll { to { transform: translateX(-50%); } }
 
-    /* ===== Sections ===== */
     section { max-width: 1150px; margin: 0 auto; padding: 90px 24px 20px; }
     h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; text-align: center; letter-spacing: -.03em; }
     .section-sub { text-align: center; color: rgba(255,255,255,.6); margin: 14px auto 50px; max-width: 620px; font-size: 1.1rem; }
 
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1000px; }
     .card { padding: 30px; transition: transform .3s, box-shadow .3s, border-color .3s; }
-    .card:hover { transform: translateY(-8px) rotate(-.5deg); border-color: rgba(255,92,225,.6); box-shadow: 0 20px 60px rgba(255,47,208,.25); }
-    .card .icon { font-size: 2.4rem; margin-bottom: 16px; display: inline-block; }
+    .card:hover { transform: translateY(-10px) rotate(-1.5deg) scale(1.04); border-color: rgba(255,92,225,.7); box-shadow: 0 20px 60px rgba(255,47,208,.35); }
+    .card .icon { font-size: 2.4rem; margin-bottom: 16px; display: inline-block; animation: wiggle 2s infinite; }
     .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
     .card p { color: rgba(255,255,255,.65); line-height: 1.55; font-size: .97rem; }
     .tag { display: inline-block; margin-top: 14px; font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(93,255,177,.15); color: #5dffb1; }
+
+    /* ===== Scroll scene 1: Jurassic Highway ===== */
+    .scene { position: relative; height: 320vh; max-width: none; padding: 0; }
+    .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .stage h2 { position: absolute; top: 12vh; left: 0; right: 0; z-index: 3; }
+    .stage .section-sub { position: absolute; top: calc(12vh + 70px); left: 0; right: 0; z-index: 3; }
+    .sky-sun { position: absolute; top: 30vh; left: 50%; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%;
+               background: linear-gradient(#ffd84d, #ff2fd0); box-shadow: 0 0 120px #ff2fd0; }
+    .synth-grid { position: absolute; left: -50%; right: -50%; bottom: 0; height: 45vh; transform: perspective(300px) rotateX(60deg); transform-origin: bottom;
+                  background-image: linear-gradient(#ff2fd0 2px, transparent 2px), linear-gradient(90deg, #ff2fd0 2px, transparent 2px);
+                  background-size: 60px 60px; animation: road 1s linear infinite; opacity: .6; }
+    @keyframes road { to { background-position: 0 60px; } }
+    .road { position: absolute; left: 0; right: 0; bottom: 10vh; height: 90px; background: #111; border-top: 4px solid #ffd84d; border-bottom: 4px solid #ffd84d; }
+    .road::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 4px; margin-top: -2px;
+                   background: repeating-linear-gradient(90deg, #fff 0 40px, transparent 40px 80px); }
+    .actor { position: absolute; bottom: calc(10vh + 20px); font-size: 80px; will-change: transform; z-index: 2; }
+    .actor.flip { transform: scaleX(-1); }
+    .speech { position: absolute; bottom: calc(10vh + 130px); z-index: 3; background: #fff; color: #000; font-weight: 800; padding: 8px 14px; border-radius: 16px; font-size: .95rem; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+    .meteor { position: absolute; font-size: 90px; z-index: 4; opacity: 0; }
+
+    /* ===== Scene 2: Obama ===== */
+    .obama { text-align: center; position: relative; }
+    .obama-stage { position: relative; height: 420px; margin-top: 30px; }
+    .obama-guy { position: absolute; left: 50%; bottom: 40px; font-size: 170px; transform: translateX(-50%); line-height: 1; }
+    .shades { position: absolute; left: 50%; top: -300px; font-size: 80px; transform: translateX(-50%); transition: top 1.4s cubic-bezier(.5,1.8,.5,1); z-index: 2; }
+    .in .shades { top: 240px; }
+    .mic { position: absolute; left: calc(50% + 120px); bottom: 220px; font-size: 60px; opacity: 0; }
+    .in .mic { animation: micdrop 1.2s 1.6s cubic-bezier(.6,0,.9,.5) forwards; }
+    @keyframes micdrop { 0% { opacity: 1; transform: rotate(0); } 70% { opacity: 1; transform: translateY(180px) rotate(160deg); }
+                         85% { transform: translateY(160px) rotate(200deg); } 100% { opacity: 1; transform: translateY(180px) rotate(180deg); } }
+    .thanks { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 900; }
+    .obama-out { position: absolute; left: 0; right: 0; bottom: -10px; font-size: 1.6rem; font-weight: 900; opacity: 0; }
+    .in .obama-out { animation: popin .6s 2.6s forwards; }
+    @keyframes popin { from { opacity: 0; transform: scale(3); } to { opacity: 1; transform: scale(1); } }
+    .flag { position: absolute; font-size: 60px; bottom: 60px; animation: wiggle 1s infinite; }
+
+    /* ===== Scene 3: Sleepy Joe ===== */
+    .joe-stage { position: relative; height: 380px; overflow: hidden; margin-top: 30px; }
+    .joe-road { position: absolute; left: 0; right: 0; bottom: 90px; height: 14px; background: #333; border-radius: 7px; }
+    .joe { position: absolute; bottom: 102px; left: -160px; font-size: 110px; line-height: 1; transform-origin: 70% 90%; }
+    .joe .label { position: absolute; top: -34px; left: 10px; font-size: 1rem; font-weight: 800; color: #ffd84d; white-space: nowrap; }
+    .play .joe { animation: ride 4.2s forwards; }
+    @keyframes ride {
+      0% { left: -160px; transform: rotate(0); } 45% { left: 42%; transform: rotate(0); }
+      52% { transform: rotate(-12deg); } 58% { transform: rotate(10deg); } 64% { left: 48%; transform: rotate(-18deg); }
+      80% { left: 52%; transform: rotate(-95deg) translateY(30px); } 100% { left: 52%; transform: rotate(-90deg) translateY(30px); }
+    }
+    .zzz { position: absolute; left: 55%; bottom: 180px; font-size: 44px; opacity: 0; }
+    .play .zzz { animation: zzz 2s 4s infinite; }
+    @keyframes zzz { 0% { opacity: 0; transform: translate(0,0) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(60px,-120px) scale(1.4); } }
+    .crash { position: absolute; left: 50%; bottom: 130px; font-size: 90px; opacity: 0; }
+    .play .crash { animation: crash .7s 3.3s forwards; }
+    @keyframes crash { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.6) rotate(15deg); } 100% { opacity: 0; transform: scale(2); } }
+    .joe-caption { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 1.4rem; font-weight: 800; margin-top: 10px; opacity: 0; }
+    .play .joe-caption { animation: popin .5s 4.2s forwards; }
 
     .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .quote { padding: 28px; }
     .quote .stars { color: #ffd84d; letter-spacing: 2px; margin-bottom: 12px; }
     .quote p { line-height: 1.6; color: rgba(255,255,255,.85); font-style: italic; }
     .quote .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: linear-gradient(135deg, #ff5ce1, #3ad7ff); }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: linear-gradient(135deg, #ff5ce1, #3ad7ff); animation: spin 6s linear infinite; }
     .who b { display: block; }
     .who small { color: rgba(255,255,255,.5); }
 
     .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
     .plan { padding: 34px; text-align: center; display: flex; flex-direction: column; }
-    .plan.hot { border: 2px solid #ff5ce1; box-shadow: 0 0 50px rgba(255,92,225,.35); transform: scale(1.04); }
+    .plan.hot { border: 2px solid #ff5ce1; box-shadow: 0 0 50px rgba(255,92,225,.35); animation: hot 1.5s ease-in-out infinite; }
+    @keyframes hot { 50% { box-shadow: 0 0 90px rgba(255,92,225,.8); transform: scale(1.05) rotate(-1deg); } }
     .plan .price { font-size: 3rem; font-weight: 900; margin: 14px 0; }
     .plan ul { list-style: none; text-align: left; margin: 18px 0 28px; flex: 1; }
     .plan li { padding: 7px 0; color: rgba(255,255,255,.75); }
@@ -155,38 +211,35 @@
     .ribbon { font-size: .75rem; font-weight: 800; color: #ff5ce1; letter-spacing: .1em; }
 
     .final { text-align: center; padding: 70px 30px; margin-top: 30px; }
-
     footer { text-align: center; padding: 70px 24px 50px; color: rgba(255,255,255,.4); font-size: .85rem; line-height: 1.8; }
 
-    /* ===== Fake AI chat bubble ===== */
-    .bot {
-      position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 300px; padding: 16px 18px;
-      font-size: .9rem; cursor: pointer; animation: pop .6s 2.5s both cubic-bezier(.2,1.6,.4,1);
-    }
+    .bot { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 300px; padding: 16px 18px; font-size: .9rem; cursor: pointer; animation: pop .6s 2.5s both cubic-bezier(.2,1.6,.4,1); }
     .bot .head { display: flex; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 6px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #5dffb1; box-shadow: 0 0 10px #5dffb1; }
     .bot .msg { color: rgba(255,255,255,.8); line-height: 1.45; min-height: 2.9em; }
     .bot .close { margin-left: auto; opacity: .6; }
     @keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.8); } to { opacity: 1; transform: none; } }
 
-    /* sparkle trail + confetti */
-    .spark { position: fixed; pointer-events: none; z-index: 99; font-size: 14px; animation: fade 900ms forwards; }
-    @keyframes fade { to { opacity: 0; transform: translateY(-30px) scale(.3) rotate(90deg); } }
-    .confetti { position: fixed; pointer-events: none; z-index: 100; font-size: 24px; }
-
-    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s; }
+    /* ===== Crazy scroll reveals (a random one is picked per element) ===== */
+    .reveal { opacity: 0; transition: opacity .9s, transform .9s cubic-bezier(.2,1.4,.4,1); }
+    .reveal.fx-spin { transform: rotate(-200deg) scale(.2); }
+    .reveal.fx-zoom { transform: scale(3) rotate(10deg); }
+    .reveal.fx-left { transform: translateX(-120vw) skewX(30deg); }
+    .reveal.fx-right { transform: translateX(120vw) skewX(-30deg); }
+    .reveal.fx-flip { transform: perspective(800px) rotateX(90deg) translateY(100px); }
+    .reveal.fx-drop { transform: translateY(-100vh) rotate(25deg); }
     .reveal.in { opacity: 1; transform: none; }
 
     @media (max-width: 860px) {
       .features, .testimonials, .pricing { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       nav .links a:not(.btn) { display: none; }
-      .plan.hot { transform: none; }
       .bot { width: calc(100% - 44px); }
+      .actor { font-size: 56px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none !important; }
     }
   </style>
 </head>
@@ -194,48 +247,69 @@
   <div class="bg"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="grid-overlay"></div>
+  <canvas id="fx"></canvas>
+  <div class="ring" id="ring"></div>
+  <div class="progress" id="progress"></div>
+  <div class="progress-label" id="progressLabel">AI TRAINING: 0%</div>
+
+  <div id="page">
+  <div class="ticker"><div>
+    <span>🚨 BREAKING: PartyPlanner.ai raises $69B Series Z 🚨</span><span>🦖 Dinosaurs confirmed to be early adopters</span>
+    <span>🤖 Our AI became sentient and immediately planned a party</span><span>📈 Vibes up 4,000% this quarter</span>
+    <span>🙏 Thanks, Obama</span><span>🚲 Bike safety tips now included at no extra cost</span>
+    <span>🚨 BREAKING: PartyPlanner.ai raises $69B Series Z 🚨</span><span>🦖 Dinosaurs confirmed to be early adopters</span>
+    <span>🤖 Our AI became sentient and immediately planned a party</span><span>📈 Vibes up 4,000% this quarter</span>
+    <span>🙏 Thanks, Obama</span><span>🚲 Bike safety tips now included at no extra cost</span>
+  </div></div>
 
   <nav class="glass">
-    <div class="logo">🎉 PartyPlanner<span class="grad">.ai</span><span class="badge">v4.20 BETA</span></div>
+    <div class="logo"><span class="spin">🎉</span> PartyPlanner<span class="grad">.ai</span><span class="badge">v4.20 AGI</span></div>
     <div class="links">
       <a href="/login">Features</a>
-      <a href="/login">Testimonials</a>
-      <a href="/login">Pricing</a>
+      <a href="/login">Dinosaurs</a>
+      <a href="/login">Obama</a>
       <a href="/login">Log in</a>
-      <a href="/login" class="btn btn-primary btn-sm party">Get Started 🚀</a>
+      <a href="/login" class="btn btn-primary btn-sm">Get Started 🚀</a>
     </div>
   </nav>
 
   <header class="hero">
-    <div class="pill">🤖 NEW: Quantum-Enhanced Party Synergy™ is here ✨</div>
-    <h1>Revolutionize the way<br>the world <span class="grad">parties.</span></h1>
+    <div class="orbit">
+      <div class="core">🥳</div>
+      <div class="sat">🍕</div><div class="sat" style="animation-delay:-1s">🦖</div>
+      <div class="sat" style="animation-delay:-2s">🚀</div><div class="sat" style="animation-delay:-3s">🪩</div>
+    </div>
+    <div class="pill">🤖 NEW: Quantum-Enhanced Party Synergy™ now with 100% more dinosaurs 🦖</div>
+    <h1 id="title">Revolutionize the way<br>the world <span class="grad">parties.</span></h1>
     <p class="sub">
-      The world's first AI-native, cloud-first, vibe-driven event platform, powered by
+      The world's first AI-native, cloud-first, dino-powered, vibe-driven event platform, powered by
       <span class="typed" id="typed">neural waiting lists</span>
     </p>
     <div class="cta">
-      <a href="/login" class="btn btn-primary party">Start Partying For Free →</a>
+      <a href="/login" class="btn btn-primary">Start Partying For Free →</a>
       <a href="/login" class="btn btn-ghost">I already party 😎</a>
     </div>
-    <p class="fine">No credit card required. No party required either. Results not guaranteed by physics.</p>
+    <p class="fine">No credit card required. No party required either. Click literally anywhere for a surprise 💥</p>
   </header>
 
   <div class="stats glass reveal">
     <div class="stat"><div class="num grad" data-count="10000000" data-suffix="+">0</div><div class="label">Parties planned (probably)</div></div>
     <div class="stat"><div class="num grad" data-count="99.97" data-suffix="%" data-decimals="2">0</div><div class="label">Vibe accuracy</div></div>
     <div class="stat"><div class="num grad" data-count="4200000000" data-suffix="">0</div><div class="label">Snacks allocated by AI</div></div>
-    <div class="stat"><div class="num grad" data-count="0" data-suffix="">0</div><div class="label">Bugs (allegedly)</div></div>
+    <div class="stat"><div class="num grad" data-count="65000000" data-suffix=" yrs">0</div><div class="label">Dinosaur experience</div></div>
   </div>
 
   <p class="trusted">TRUSTED BY THE WORLD'S MOST VISIONARY PARTY-ADJACENT ORGANISATIONS</p>
-  <div class="marquee">
-    <div class="marquee-track">
-      <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
-      <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>◈ Disruptr.io</span>
-      <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
-      <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>◈ Disruptr.io</span>
-    </div>
-  </div>
+  <div class="marquee"><div class="marquee-track">
+    <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
+    <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>🦖 T-Rex Ventures</span>
+    <span>◆ Synergex</span><span>▲ PartyCorp Global</span><span>● Vibe Dynamics</span><span>✦ Quantum Chips Inc.</span>
+    <span>◉ Hypergrowth Labs</span><span>⬢ My Group Chat</span><span>★ The Moon</span><span>🦖 T-Rex Ventures</span>
+  </div></div>
+  <div class="marquee rev"><div class="marquee-track">
+    <span>🎉🎊🥳🍾🪩🍕🦖🚗🏎️🚀✨💥🎉🎊🥳🍾🪩🍕🦖🚗🏎️🚀✨💥</span>
+    <span>🎉🎊🥳🍾🪩🍕🦖🚗🏎️🚀✨💥🎉🎊🥳🍾🪩🍕🦖🚗🏎️🚀✨💥</span>
+  </div></div>
 
   <section id="features">
     <h2>Features that are <span class="grad">literally insane</span></h2>
@@ -245,8 +319,52 @@
       <div class="card glass reveal"><div class="icon">⛓️</div><h3>Blockchain RSVPs</h3><p>Every "Accept" is immutably etched into the distributed ledger of our SQLite file. Decentralised to one laptop.</p><span class="tag">WEB3 READY</span></div>
       <div class="card glass reveal"><div class="icon">🍕</div><h3>Predictive Snack Allocation</h3><p>Our models predict who brings the chips before they even know it themselves. Accuracy: vibes.</p><span class="tag">PATENT PENDING</span></div>
       <div class="card glass reveal"><div class="icon">🌌</div><h3>Multiverse Date Planning</h3><p>We compute the optimal party date across 14 million parallel timelines. In this one, it's Saturday.</p><span class="tag">QUANTUM</span></div>
-      <div class="card glass reveal"><div class="icon">🔮</div><h3>Vibe Forecasting</h3><p>Real-time vibe telemetry streamed at 240 vibes per second to our edge-deployed vibe lake.</p><span class="tag">REAL-TIME</span></div>
+      <div class="card glass reveal"><div class="icon">🦕</div><h3>Jurassic Scalability</h3><p>Our servers run on fossil fuels. Specifically, these dinosaurs. They are not happy about it.</p><span class="tag">PREHISTORIC</span></div>
       <div class="card glass reveal"><div class="icon">🛡️</div><h3>Military-Grade Fun Encryption</h3><p>Your fun is protected by 4096-bit encryption and a CSRF token. Mostly the CSRF token.</p><span class="tag">ENTERPRISE</span></div>
+    </div>
+  </section>
+
+  <!-- Scroll scene: cars, dinosaurs, meteor. Positions are driven by scroll progress in the script. -->
+  <section class="scene" id="scene">
+    <div class="stage">
+      <h2>Jurassic <span class="grad">Party Highway</span> 🦖🏎️</h2>
+      <p class="section-sub">Keep scrolling. Our guests are on their way. So is something else.</p>
+      <div class="sky-sun"></div>
+      <div class="synth-grid"></div>
+      <div class="road"></div>
+      <div class="actor flip" id="car1">🏎️</div>
+      <div class="actor flip" id="car2">🚗</div>
+      <div class="actor flip" id="car3">🚌</div>
+      <div class="actor flip" id="dino1">🦖</div>
+      <div class="actor flip" id="dino2">🦕</div>
+      <div class="speech" id="speech">RAAAWR I WAS NOT INVITED 😤</div>
+      <div class="meteor" id="meteor">☄️</div>
+    </div>
+  </section>
+
+  <section class="obama" id="obama">
+    <div class="obama-scene reveal" id="obamaScene">
+      <div class="thanks"><span class="grad">Thanks, Obama</span> <span class="wiggle">🙏</span></div>
+      <p class="section-sub">Our parties are so good that a former president had to say something about it. (He didn't. This is a joke.)</p>
+      <div class="obama-stage">
+        <div class="flag" style="left:18%">🇺🇸</div><div class="flag" style="right:18%">🇺🇸</div>
+        <div class="obama-guy">🧑🏾‍💼</div>
+        <div class="shades">🕶️</div>
+        <div class="mic">🎤</div>
+        <div class="obama-out">"Obama out." 🎤⬇️ <span class="grad">(not an actual endorsement)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="joe">
+    <h2>Even <span class="grad">Sleepy Joe</span> is biking to the party 🚲</h2>
+    <p class="section-sub">He started pedalling in 2022. Scroll here to watch him arrive.</p>
+    <div class="joe-stage" id="joeStage">
+      <div class="joe-road"></div>
+      <div class="joe"><span class="label">Sleepy Joe 😴</span>🚴‍♂️</div>
+      <div class="crash">💥</div>
+      <div class="zzz">💤</div>
+      <div class="joe-caption">He's fine! 👍 Just resting his eyes. Our AI has already rescheduled the party to nap time.</div>
     </div>
   </section>
 
@@ -255,7 +373,7 @@
     <p class="section-sub">Real quotes from real people we definitely did not generate.</p>
     <div class="testimonials">
       <div class="quote glass reveal"><div class="stars">★★★★★</div><p>"I used to plan parties with a group chat. Now I plan them with a paradigm shift. 10x founder, 10x parties."</p><div class="who"><div class="avatar">🧑‍💼</div><div><b>Chad V.</b><small>Founder of 7 stealth startups</small></div></div></div>
-      <div class="quote glass reveal"><div class="stars">★★★★★</div><p>"As a Party Scientist, I can confirm this is the most advanced use of a form with a submit button I have ever seen."</p><div class="who"><div class="avatar">👩‍🔬</div><div><b>Dr. Karen M., PhD</b><small>Chief Party Officer</small></div></div></div>
+      <div class="quote glass reveal"><div class="stars">★★★★★</div><p>"RAAAWR. RAWR RAWR. RAAAAAAAAWR." (Translated by AI: "Best party I've been to in 65 million years.")</p><div class="who"><div class="avatar">🦖</div><div><b>Rex T.</b><small>Apex Predator, Jurassic Ltd.</small></div></div></div>
       <div class="quote glass reveal"><div class="stars">★★★★☆</div><p>"I don't know what any of this means but the colours are very nice. Proud of you sweetie."</p><div class="who"><div class="avatar">👵</div><div><b>My Mom</b><small>Early investor</small></div></div></div>
     </div>
   </section>
@@ -271,8 +389,8 @@
       </div>
       <div class="plan glass hot reveal">
         <div class="ribbon">🔥 MOST POPULAR 🔥</div><div class="price grad">€∞</div><p>For serious partiers</p>
-        <ul><li>Everything in Starter</li><li>AI-generated excuses to decline</li><li>Priority vibes</li><li>A badge that says PRO</li></ul>
-        <a href="/login" class="btn btn-primary party">Go Pro 🚀</a>
+        <ul><li>Everything in Starter</li><li>AI-generated excuses to decline</li><li>One (1) dinosaur</li><li>Training wheels</li></ul>
+        <a href="/login" class="btn btn-primary">Go Pro 🚀</a>
       </div>
       <div class="plan glass reveal">
         <div class="ribbon">ENTERPRISE</div><div class="price">Ask</div><p>For party conglomerates</p>
@@ -285,15 +403,17 @@
   <section>
     <div class="final glass reveal">
       <h2>The future of partying is <span class="grad">now.</span></h2>
-      <p class="section-sub">Join 10,000,000+ visionaries who have already disrupted their weekends.</p>
-      <a href="/login" class="btn btn-primary party">Claim My Party Destiny ✨</a>
+      <p class="section-sub">Join 10,000,000+ visionaries, 2 dinosaurs and 1 sleepy cyclist who have already disrupted their weekends.</p>
+      <a href="/login" class="btn btn-primary">Claim My Party Destiny ✨</a>
     </div>
   </section>
 
   <footer>
-    © 2026 PartyPlanner.ai: Built with ❤️, 🤖 and 47 prompts.<br>
-    Disclaimer: every statistic on this page was hallucinated. Behind this button is a plain HTML form. Enjoy. 🎉
+    © 2026 PartyPlanner.ai: Built with ❤️, 🤖, 🦖 and 47 prompts.<br>
+    Disclaimer: every statistic on this page was hallucinated. No presidents endorsed this. No dinosaurs were harmed.<br>
+    Behind every button is a plain HTML login form. Enjoy. 🎉
   </footer>
+  </div>
 
   <div class="bot glass" id="bot">
     <div class="head"><span class="dot"></span> PartyGPT <span class="close" id="botClose">✕</span></div>
@@ -302,22 +422,136 @@
 
   <script>
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rand = function (a, b) { return a + Math.random() * (b - a); };
+    var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
 
-    // Typing effect cycling through buzzwords
-    var words = ['neural waiting lists', 'blockchain RSVPs', 'AI snack allocation', 'quantum date polls',
-                 'Web3 guest lists', 'vibe-as-a-service', 'hyper-personalised confetti'];
-    var typed = document.getElementById('typed');
-    var w = 0, c = words[0].length, deleting = true;
-    function tick() {
-      var word = words[w];
-      typed.textContent = word.slice(0, c);
-      if (deleting) { c--; if (c < 0) { deleting = false; w = (w + 1) % words.length; c = 0; } }
-      else { c++; if (c > words[w].length) { deleting = true; setTimeout(tick, 1600); return; } }
-      setTimeout(tick, deleting ? 35 : 75);
+    // ---------- Bouncing letters in the title ----------
+    (function () {
+      var h = document.getElementById('title'), i = 0;
+      h.childNodes.forEach(function (node) {
+        if (node.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        node.textContent.split('').forEach(function (ch) {
+          var s = document.createElement('span');
+          s.className = 'letter'; s.textContent = ch === ' ' ? ' ' : ch;
+          s.style.animationDelay = (i++ * 0.06) + 's';
+          frag.appendChild(s);
+        });
+        node.replaceWith(frag);
+      });
+    })();
+
+    // ---------- Floating background emojis ----------
+    var floaters = ['🎉', '🦖', '🍕', '🚗', '🪩', '🥳', '🦕', '🍾', '🚀', '🎈', '🌮', '🧠'];
+    for (var f = 0; f < 22; f++) {
+      var fl = document.createElement('div');
+      fl.className = 'floaty'; fl.textContent = pick(floaters);
+      fl.style.left = rand(0, 100) + 'vw';
+      fl.style.animationDuration = rand(10, 26) + 's';
+      fl.style.animationDelay = (-rand(0, 26)) + 's';
+      fl.style.fontSize = rand(20, 50) + 'px';
+      document.body.appendChild(fl);
     }
-    if (!reduce) setTimeout(tick, 1600);
 
-    // Count-up stats + reveal on scroll
+    // ---------- Particle engine (cursor trail + explosions) ----------
+    var canvas = document.getElementById('fx'), ctx = canvas.getContext('2d'), particles = [];
+    function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+    resize(); addEventListener('resize', resize);
+    var trailEmojis = ['✨', '⭐', '💫', '🎉', '🦖', '🍕', '🚗', '💖', '🔥', '🪩', '🎈', '🦕'];
+    var colors = ['#ff2fd0', '#5dffb1', '#3ad7ff', '#ffd84d', '#8f6bff', '#ffffff'];
+    function spawn(x, y, opts) {
+      if (particles.length > 900) particles.shift();
+      particles.push({
+        x: x, y: y, vx: opts.vx, vy: opts.vy, life: 1, decay: opts.decay || rand(.012, .025),
+        emoji: opts.emoji, color: pick(colors), size: opts.size || rand(14, 28), rot: rand(0, 6), vr: rand(-.2, .2), g: opts.g || .15
+      });
+    }
+    function loop() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .98; p.life -= p.decay; p.rot += p.vr;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        if (p.emoji) { ctx.font = p.size + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.emoji, 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 12; ctx.fillRect(-p.size / 6, -p.size / 6, p.size / 3, p.size / 3); }
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    if (!reduce) requestAnimationFrame(loop);
+
+    // ---------- Cursor: glowing ring + emoji snake + a million particles ----------
+    var mouse = { x: innerWidth / 2, y: innerHeight / 2 }, ring = document.getElementById('ring');
+    var snakeEmojis = ['🦖', '🚗', '🎉', '🍕', '🚀', '🪩', '🥳', '🦕', '🏎️', '🎈', '✨', '🌮'];
+    var snake = snakeEmojis.map(function (e) {
+      var d = document.createElement('div'); d.className = 'snake'; d.textContent = e; document.body.appendChild(d);
+      return { el: d, x: mouse.x, y: mouse.y };
+    });
+    var ringPos = { x: mouse.x, y: mouse.y };
+    addEventListener('mousemove', function (e) {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      if (reduce) return;
+      for (var i = 0; i < 4; i++) spawn(e.clientX, e.clientY, { vx: rand(-2, 2), vy: rand(-3, 1), emoji: i === 0 ? pick(trailEmojis) : null, g: .08 });
+    });
+    document.addEventListener('mouseover', function (e) { ring.classList.toggle('big', !!e.target.closest('a, .bot, .card, .plan')); });
+    function follow() {
+      ringPos.x += (mouse.x - ringPos.x) * .25; ringPos.y += (mouse.y - ringPos.y) * .25;
+      ring.style.transform = 'translate(' + ringPos.x + 'px,' + ringPos.y + 'px)';
+      var tx = mouse.x, ty = mouse.y, t = Date.now() / 200;
+      snake.forEach(function (s, i) {
+        s.x += (tx - s.x) * .35; s.y += (ty - s.y) * .35;
+        var wob = Math.sin(t + i) * 6;
+        s.el.style.transform = 'translate(' + (s.x + 14) + 'px,' + (s.y + 14 + wob) + 'px) rotate(' + (wob * 3) + 'deg)';
+        tx = s.x; ty = s.y;
+      });
+      requestAnimationFrame(follow);
+    }
+    if (!reduce) requestAnimationFrame(follow); else { ring.remove(); snake.forEach(function (s) { s.el.remove(); }); }
+
+    // ---------- Explosions on every click ----------
+    var boomWords = ['BOOM!', 'KABOOM!', 'YEET!', 'POW!', 'WOW!', 'SHEEESH', 'SYNERGY!', 'VIBES!', 'RAWR!', '10x!'];
+    var boomEmojis = ['💥', '🔥', '🎉', '🎊', '✨', '🦖', '🍕', '🚗', '🪩', '🍾', '💣', '⚡'];
+    function explode(x, y) {
+      if (reduce) return;
+      for (var i = 0; i < 90; i++) {
+        var a = rand(0, Math.PI * 2), sp = rand(3, 16);
+        spawn(x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, emoji: i % 3 === 0 ? pick(boomEmojis) : null, size: rand(18, 40), decay: rand(.008, .018), g: .25 });
+      }
+      var s = document.createElement('div'); s.className = 'shock'; s.style.left = x + 'px'; s.style.top = y + 'px';
+      var b = document.createElement('div'); b.className = 'boom grad'; b.textContent = pick(boomWords); b.style.left = x + 'px'; b.style.top = y + 'px';
+      var fl = document.createElement('div'); fl.className = 'flash';
+      document.body.append(s, b, fl);
+      setTimeout(function () { s.remove(); b.remove(); fl.remove(); }, 1000);
+      var page = document.getElementById('page');
+      page.classList.remove('shake'); void page.offsetWidth; page.classList.add('shake');
+    }
+    document.addEventListener('click', function (e) { explode(e.clientX, e.clientY); });
+
+    // ---------- Every link goes to /login (after the explosion) ----------
+    document.querySelectorAll('a').forEach(function (a) {
+      a.setAttribute('href', '/login');
+      a.addEventListener('click', function (e) {
+        if (reduce) return;
+        e.preventDefault();
+        setTimeout(function () { window.location.href = '/login'; }, 800);
+      });
+    });
+
+    // ---------- Typing effect ----------
+    var words = ['neural waiting lists', 'blockchain RSVPs', 'AI snack allocation', 'quantum date polls', 'Web3 guest lists',
+                 'dinosaur-grade infrastructure', 'vibe-as-a-service', 'hyper-personalised confetti', 'pure hallucination'];
+    var typed = document.getElementById('typed'), w = 0, c = words[0].length, deleting = true;
+    function tick() {
+      typed.textContent = words[w].slice(0, c);
+      if (deleting) { c--; if (c < 0) { deleting = false; w = (w + 1) % words.length; c = 0; } }
+      else { c++; if (c > words[w].length) { deleting = true; setTimeout(tick, 1400); return; } }
+      setTimeout(tick, deleting ? 30 : 65);
+    }
+    if (!reduce) setTimeout(tick, 1400);
+
+    // ---------- Crazy scroll reveals + counters ----------
+    var effects = ['fx-spin', 'fx-zoom', 'fx-left', 'fx-right', 'fx-flip', 'fx-drop'];
     function countUp(el) {
       var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0'), start = null;
       function step(t) {
@@ -330,55 +564,76 @@
     }
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        observer.unobserve(e.target);
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-
-    // Sparkle cursor trail
-    var last = 0, sparks = ['✨', '⭐', '💫', '🎉'];
-    if (!reduce) document.addEventListener('mousemove', function (e) {
-      var now = Date.now(); if (now - last < 45) return; last = now;
-      var s = document.createElement('div');
-      s.className = 'spark'; s.textContent = sparks[Math.floor(Math.random() * sparks.length)];
-      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
-      document.body.appendChild(s); setTimeout(function () { s.remove(); }, 900);
-    });
-
-    // Every link on this page goes to /login, with a confetti explosion first
-    var bits = ['🎉', '🎊', '🥳', '🍾', '✨', '🍕', '🪩'];
-    document.querySelectorAll('a').forEach(function (btn) {
-      btn.setAttribute('href', '/login');
-      btn.addEventListener('click', function (e) {
-        if (reduce) return;
-        e.preventDefault();
-        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-        for (var i = 0; i < 40; i++) {
-          var p = document.createElement('div');
-          p.className = 'confetti'; p.textContent = bits[i % bits.length];
-          p.style.left = x + 'px'; p.style.top = y + 'px';
-          document.body.appendChild(p);
-          var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
-          p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
-                     { transform: 'translate(' + Math.cos(ang) * dist + 'px,' + (Math.sin(ang) * dist + 200) + 'px) rotate(' + (Math.random() * 720) + 'deg)', opacity: 0 }],
-                    { duration: 1000 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' });
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(countUp);
+        } else if (!e.target.querySelector('[data-count]')) {
+          e.target.classList.remove('in');  // replays the effect every time it scrolls back in
         }
-        setTimeout(function () { window.location.href = '/login'; }, 900);
       });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (!el.id) el.classList.add(pick(effects));
+      observer.observe(el);
     });
 
-    // PartyGPT: confidently wrong answers
+    // ---------- Sleepy Joe: replays every time you scroll to him ----------
+    var joeStage = document.getElementById('joeStage');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { joeStage.classList.add('play'); setTimeout(function () { if (joeStage.classList.contains('play')) explodeAt(joeStage, .52, .65); }, 3300); }
+        else joeStage.classList.remove('play');
+      });
+    }, { threshold: 0.6 }).observe(joeStage);
+    function explodeAt(el, fx, fy) {
+      var r = el.getBoundingClientRect(); explode(r.left + r.width * fx, r.top + r.height * fy);
+    }
+
+    // ---------- Scroll-driven Jurassic Highway + progress bar ----------
+    var scene = document.getElementById('scene'), meteor = document.getElementById('meteor'), speech = document.getElementById('speech');
+    var actors = [
+      { el: document.getElementById('car1'), start: -.15, speed: 1.6 },
+      { el: document.getElementById('car2'), start: -.35, speed: 1.4 },
+      { el: document.getElementById('car3'), start: -.55, speed: 1.2 },
+      { el: document.getElementById('dino1'), start: -.75, speed: 1.25 },
+      { el: document.getElementById('dino2'), start: -1.0, speed: 1.1 }
+    ];
+    var meteorHit = false, bar = document.getElementById('progress'), barLabel = document.getElementById('progressLabel');
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var pct = Math.round(100 * scrollY / Math.max(max, 1));
+      bar.style.width = pct + '%';
+      barLabel.textContent = pct >= 99 ? 'AI TRAINING: COMPLETE. AGI ACHIEVED 🤖' : 'AI TRAINING: ' + pct + '%';
+
+      var top = scene.offsetTop, h = scene.offsetHeight - innerHeight;
+      var p = Math.min(Math.max((scrollY - top) / h, 0), 1);
+      actors.forEach(function (a, i) {
+        var x = (a.start + p * a.speed * 1.4) * innerWidth;
+        var hop = Math.abs(Math.sin(p * 40 + i)) * (i >= 3 ? 30 : 8);
+        a.el.style.transform = 'translateX(' + x + 'px) translateY(' + (-hop) + 'px) scaleX(-1)';
+      });
+      var dino = actors[3].el.getBoundingClientRect();
+      speech.style.opacity = p > .3 && p < .75 ? 1 : 0;
+      speech.style.left = (dino.left - 40) + 'px';
+
+      // The meteor falls in the last part of the scene
+      var mp = Math.min(Math.max((p - .7) / .2, 0), 1);
+      meteor.style.opacity = mp > 0 && mp < 1 ? 1 : 0;
+      meteor.style.left = (innerWidth * (.95 - mp * .45)) + 'px';
+      meteor.style.top = (innerHeight * (-.15 + mp * .75)) + 'px';
+      if (mp >= 1 && !meteorHit) { meteorHit = true; explode(innerWidth * .5, innerHeight * .65); explode(innerWidth * .45, innerHeight * .7); }
+      if (mp < .9) meteorHit = false;
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // ---------- PartyGPT: confidently wrong, then sends you to /login ----------
     var replies = [
       '🤖 Based on my analysis, your party has a 97.3% chance of being a party.',
       '🤖 I have optimised your guest list using 14 layers of attention. It is now in alphabetical order.',
       '🤖 Great question! Snacks are a social construct. Bring chips anyway.',
       '🤖 Synergy levels critical. Recommend immediate dancing.',
-      '🤖 As a large party model, I cannot attend, but I can hallucinate that I did.',
       '🤖 I have reached AGI. It stands for Amazing Gathering Initiative.',
-      '🤖 Fun fact: 100% of parties planned here happened in at least one timeline.'
+      '🤖 A dinosaur has RSVP\'d "maybe". Recommend more snacks.'
     ];
     var r = 0, msg = document.getElementById('botMsg'), bot = document.getElementById('bot');
     bot.addEventListener('click', function () {
